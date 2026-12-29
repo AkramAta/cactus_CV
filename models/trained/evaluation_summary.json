@@ -1,0 +1,1364 @@
+{
+  "kdst_stance_binary": {
+    "task_name": "kdst_stance_binary",
+    "dataset_source": "K-DST Group B Task 1 (CC0 1.0)",
+    "n_samples": 1205,
+    "n_unique_children": 98,
+    "n_folds": 5,
+    "n_features": 12,
+    "feature_names": [
+      "hold_duration_s",
+      "max_ankle_elevation_ratio",
+      "mean_ankle_elevation_ratio",
+      "p90_ankle_elevation_ratio",
+      "fraction_elevated",
+      "hip_sway_std_ratio",
+      "shoulder_sway_std_ratio",
+      "max_trunk_tilt_deg",
+      "mean_trunk_tilt_deg",
+      "standing_knee_angle_mean_deg",
+      "raised_knee_angle_min_deg",
+      "ankle_visibility_rate"
+    ],
+    "class_distribution": {
+      "Bad": 182,
+      "Good/Perfect": 1023
+    },
+    "selected_model": "random_forest",
+    "selected_metrics": {
+      "accuracy": 0.8456,
+      "balanced_accuracy": 0.6991,
+      "macro_f1": 0.6991,
+      "precision_macro": 0.6991,
+      "recall_macro": 0.6991,
+      "confusion_matrix": [
+        [
+          89,
+          93
+        ],
+        [
+          93,
+          930
+        ]
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "roc_auc": 0.8219
+    },
+    "all_models": {
+      "dummy_majority": {
+        "accuracy": 0.849,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.4592,
+        "precision_macro": 0.4245,
+        "recall_macro": 0.5,
+        "confusion_matrix": [
+          [
+            0,
+            182
+          ],
+          [
+            0,
+            1023
+          ]
+        ],
+        "labels": [
+          "0",
+          "1"
+        ],
+        "roc_auc": 0.5
+      },
+      "logistic_regression": {
+        "accuracy": 0.7593,
+        "balanced_accuracy": 0.7521,
+        "macro_f1": 0.6627,
+        "precision_macro": 0.6502,
+        "recall_macro": 0.7521,
+        "confusion_matrix": [
+          [
+            135,
+            47
+          ],
+          [
+            243,
+            780
+          ]
+        ],
+        "labels": [
+          "0",
+          "1"
+        ],
+        "roc_auc": 0.7919
+      },
+      "random_forest": {
+        "accuracy": 0.8456,
+        "balanced_accuracy": 0.6991,
+        "macro_f1": 0.6991,
+        "precision_macro": 0.6991,
+        "recall_macro": 0.6991,
+        "confusion_matrix": [
+          [
+            89,
+            93
+          ],
+          [
+            93,
+            930
+          ]
+        ],
+        "labels": [
+          "0",
+          "1"
+        ],
+        "roc_auc": 0.8219
+      },
+      "hist_gradient_boosting": {
+        "accuracy": 0.8282,
+        "balanced_accuracy": 0.6865,
+        "macro_f1": 0.6787,
+        "precision_macro": 0.6721,
+        "recall_macro": 0.6865,
+        "confusion_matrix": [
+          [
+            88,
+            94
+          ],
+          [
+            113,
+            910
+          ]
+        ],
+        "labels": [
+          "0",
+          "1"
+        ],
+        "roc_auc": 0.7805
+      }
+    },
+    "top_features_rf": [
+      {
+        "feature": "hold_duration_s",
+        "importance": 0.2511
+      },
+      {
+        "feature": "mean_ankle_elevation_ratio",
+        "importance": 0.1385
+      },
+      {
+        "feature": "p90_ankle_elevation_ratio",
+        "importance": 0.0946
+      },
+      {
+        "feature": "fraction_elevated",
+        "importance": 0.0806
+      },
+      {
+        "feature": "hip_sway_std_ratio",
+        "importance": 0.0785
+      },
+      {
+        "feature": "max_ankle_elevation_ratio",
+        "importance": 0.0624
+      },
+      {
+        "feature": "shoulder_sway_std_ratio",
+        "importance": 0.062
+      },
+      {
+        "feature": "mean_trunk_tilt_deg",
+        "importance": 0.0483
+      },
+      {
+        "feature": "raised_knee_angle_min_deg",
+        "importance": 0.0483
+      },
+      {
+        "feature": "max_trunk_tilt_deg",
+        "importance": 0.0469
+      }
+    ],
+    "notes": "Pure-movement model (clip_duration_s excluded after ablation). Binary collapse: Bad (0) vs Good/Perfect (1). Child-wise CV across all 3 views."
+  },
+  "kdst_stance_3class": {
+    "task_name": "kdst_stance_3class",
+    "dataset_source": "K-DST Group B Task 1 (CC0 1.0)",
+    "n_samples": 1205,
+    "n_unique_children": 98,
+    "n_folds": 5,
+    "n_features": 12,
+    "feature_names": [
+      "hold_duration_s",
+      "max_ankle_elevation_ratio",
+      "mean_ankle_elevation_ratio",
+      "p90_ankle_elevation_ratio",
+      "fraction_elevated",
+      "hip_sway_std_ratio",
+      "shoulder_sway_std_ratio",
+      "max_trunk_tilt_deg",
+      "mean_trunk_tilt_deg",
+      "standing_knee_angle_mean_deg",
+      "raised_knee_angle_min_deg",
+      "ankle_visibility_rate"
+    ],
+    "class_distribution": {
+      "Bad": 182,
+      "Good": 504,
+      "Perfect": 519
+    },
+    "selected_model": "random_forest",
+    "selected_metrics": {
+      "accuracy": 0.6398,
+      "balanced_accuracy": 0.6108,
+      "macro_f1": 0.6103,
+      "precision_macro": 0.6105,
+      "recall_macro": 0.6108,
+      "confusion_matrix": [
+        [
+          92,
+          74,
+          16
+        ],
+        [
+          62,
+          323,
+          119
+        ],
+        [
+          32,
+          131,
+          356
+        ]
+      ],
+      "labels": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "all_models": {
+      "dummy_majority": {
+        "accuracy": 0.3959,
+        "balanced_accuracy": 0.3097,
+        "macro_f1": 0.2801,
+        "precision_macro": 0.2623,
+        "recall_macro": 0.3097,
+        "confusion_matrix": [
+          [
+            0,
+            63,
+            119
+          ],
+          [
+            0,
+            174,
+            330
+          ],
+          [
+            0,
+            216,
+            303
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "logistic_regression": {
+        "accuracy": 0.6191,
+        "balanced_accuracy": 0.6244,
+        "macro_f1": 0.5945,
+        "precision_macro": 0.5908,
+        "recall_macro": 0.6244,
+        "confusion_matrix": [
+          [
+            118,
+            49,
+            15
+          ],
+          [
+            120,
+            260,
+            124
+          ],
+          [
+            62,
+            89,
+            368
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "random_forest": {
+        "accuracy": 0.6398,
+        "balanced_accuracy": 0.6108,
+        "macro_f1": 0.6103,
+        "precision_macro": 0.6105,
+        "recall_macro": 0.6108,
+        "confusion_matrix": [
+          [
+            92,
+            74,
+            16
+          ],
+          [
+            62,
+            323,
+            119
+          ],
+          [
+            32,
+            131,
+            356
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "hist_gradient_boosting": {
+        "accuracy": 0.6008,
+        "balanced_accuracy": 0.5516,
+        "macro_f1": 0.5563,
+        "precision_macro": 0.5633,
+        "recall_macro": 0.5516,
+        "confusion_matrix": [
+          [
+            68,
+            83,
+            31
+          ],
+          [
+            58,
+            298,
+            148
+          ],
+          [
+            27,
+            134,
+            358
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    "top_features_rf": [
+      {
+        "feature": "hold_duration_s",
+        "importance": 0.2143
+      },
+      {
+        "feature": "mean_ankle_elevation_ratio",
+        "importance": 0.1199
+      },
+      {
+        "feature": "p90_ankle_elevation_ratio",
+        "importance": 0.0925
+      },
+      {
+        "feature": "hip_sway_std_ratio",
+        "importance": 0.0902
+      },
+      {
+        "feature": "fraction_elevated",
+        "importance": 0.0898
+      },
+      {
+        "feature": "max_ankle_elevation_ratio",
+        "importance": 0.0785
+      },
+      {
+        "feature": "shoulder_sway_std_ratio",
+        "importance": 0.065
+      },
+      {
+        "feature": "mean_trunk_tilt_deg",
+        "importance": 0.0609
+      },
+      {
+        "feature": "max_trunk_tilt_deg",
+        "importance": 0.0552
+      },
+      {
+        "feature": "raised_knee_angle_min_deg",
+        "importance": 0.0481
+      }
+    ],
+    "notes": "Pure-movement model (clip_duration_s excluded after ablation). 3-class ordinal expert labels: Bad / Good / Perfect."
+  },
+  "kdst_jump_binary": {
+    "task_name": "kdst_jump_binary",
+    "dataset_source": "K-DST Group B Task 3 (CC0 1.0)",
+    "n_samples": 1098,
+    "n_unique_children": 103,
+    "n_folds": 5,
+    "n_features": 10,
+    "feature_names": [
+      "flight_time_s",
+      "norm_jump_height_ankles",
+      "norm_jump_height_hips",
+      "takeoff_sync_diff_s",
+      "horizontal_drift_ratio",
+      "countermovement_min_knee_deg",
+      "landing_sway_ratio",
+      "peak_upward_vel_ratio",
+      "both_feet_airborne_ratio",
+      "lower_body_visibility_rate"
+    ],
+    "class_distribution": {
+      "Bad": 180,
+      "Good/Perfect": 918
+    },
+    "selected_model": "random_forest",
+    "selected_metrics": {
+      "accuracy": 0.8124,
+      "balanced_accuracy": 0.5685,
+      "macro_f1": 0.5784,
+      "precision_macro": 0.6134,
+      "recall_macro": 0.5685,
+      "confusion_matrix": [
+        [
+          37,
+          143
+        ],
+        [
+          63,
+          855
+        ]
+      ],
+      "labels": [
+        "0",
+        "1"
+      ],
+      "roc_auc": 0.6687
+    },
+    "all_models": {
+      "dummy_majority": {
+        "accuracy": 0.8361,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.4554,
+        "precision_macro": 0.418,
+        "recall_macro": 0.5,
+        "confusion_matrix": [
+          [
+            0,
+            180
+          ],
+          [
+            0,
+            918
+          ]
+        ],
+        "labels": [
+          "0",
+          "1"
+        ],
+        "roc_auc": 0.5
+      },
+      "logistic_regression": {
+        "accuracy": 0.6184,
+        "balanced_accuracy": 0.5909,
+        "macro_f1": 0.5278,
+        "precision_macro": 0.552,
+        "recall_macro": 0.5909,
+        "confusion_matrix": [
+          [
+            99,
+            81
+          ],
+          [
+            338,
+            580
+          ]
+        ],
+        "labels": [
+          "0",
+          "1"
+        ],
+        "roc_auc": 0.6022
+      },
+      "random_forest": {
+        "accuracy": 0.8124,
+        "balanced_accuracy": 0.5685,
+        "macro_f1": 0.5784,
+        "precision_macro": 0.6134,
+        "recall_macro": 0.5685,
+        "confusion_matrix": [
+          [
+            37,
+            143
+          ],
+          [
+            63,
+            855
+          ]
+        ],
+        "labels": [
+          "0",
+          "1"
+        ],
+        "roc_auc": 0.6687
+      },
+      "hist_gradient_boosting": {
+        "accuracy": 0.7869,
+        "balanced_accuracy": 0.5711,
+        "macro_f1": 0.5764,
+        "precision_macro": 0.5855,
+        "recall_macro": 0.5711,
+        "confusion_matrix": [
+          [
+            45,
+            135
+          ],
+          [
+            99,
+            819
+          ]
+        ],
+        "labels": [
+          "0",
+          "1"
+        ],
+        "roc_auc": 0.6233
+      }
+    },
+    "top_features_rf": [
+      {
+        "feature": "peak_upward_vel_ratio",
+        "importance": 0.1942
+      },
+      {
+        "feature": "norm_jump_height_ankles",
+        "importance": 0.1303
+      },
+      {
+        "feature": "horizontal_drift_ratio",
+        "importance": 0.1053
+      },
+      {
+        "feature": "both_feet_airborne_ratio",
+        "importance": 0.0974
+      },
+      {
+        "feature": "norm_jump_height_hips",
+        "importance": 0.093
+      },
+      {
+        "feature": "landing_sway_ratio",
+        "importance": 0.0922
+      },
+      {
+        "feature": "lower_body_visibility_rate",
+        "importance": 0.0894
+      },
+      {
+        "feature": "countermovement_min_knee_deg",
+        "importance": 0.0888
+      },
+      {
+        "feature": "flight_time_s",
+        "importance": 0.0755
+      },
+      {
+        "feature": "takeoff_sync_diff_s",
+        "importance": 0.0339
+      }
+    ],
+    "notes": "PRE-EXPERIMENT ONLY (not ready for live scoring; disabled by default). Pure-movement features (clip_duration_s excluded). K-DST long jump != repeated Jump in Place."
+  },
+  "kdst_jump_3class": {
+    "task_name": "kdst_jump_3class",
+    "dataset_source": "K-DST Group B Task 3 (CC0 1.0)",
+    "n_samples": 1098,
+    "n_unique_children": 103,
+    "n_folds": 5,
+    "n_features": 10,
+    "feature_names": [
+      "flight_time_s",
+      "norm_jump_height_ankles",
+      "norm_jump_height_hips",
+      "takeoff_sync_diff_s",
+      "horizontal_drift_ratio",
+      "countermovement_min_knee_deg",
+      "landing_sway_ratio",
+      "peak_upward_vel_ratio",
+      "both_feet_airborne_ratio",
+      "lower_body_visibility_rate"
+    ],
+    "class_distribution": {
+      "Bad": 180,
+      "Good": 213,
+      "Perfect": 705
+    },
+    "selected_model": "random_forest",
+    "selected_metrics": {
+      "accuracy": 0.5965,
+      "balanced_accuracy": 0.4178,
+      "macro_f1": 0.4152,
+      "precision_macro": 0.4223,
+      "recall_macro": 0.4178,
+      "confusion_matrix": [
+        [
+          57,
+          35,
+          88
+        ],
+        [
+          39,
+          27,
+          147
+        ],
+        [
+          68,
+          66,
+          571
+        ]
+      ],
+      "labels": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "all_models": {
+      "dummy_majority": {
+        "accuracy": 0.6421,
+        "balanced_accuracy": 0.3333,
+        "macro_f1": 0.2607,
+        "precision_macro": 0.214,
+        "recall_macro": 0.3333,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            180
+          ],
+          [
+            0,
+            0,
+            213
+          ],
+          [
+            0,
+            0,
+            705
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "logistic_regression": {
+        "accuracy": 0.4444,
+        "balanced_accuracy": 0.3871,
+        "macro_f1": 0.3671,
+        "precision_macro": 0.379,
+        "recall_macro": 0.3871,
+        "confusion_matrix": [
+          [
+            73,
+            40,
+            67
+          ],
+          [
+            72,
+            51,
+            90
+          ],
+          [
+            216,
+            125,
+            364
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "random_forest": {
+        "accuracy": 0.5965,
+        "balanced_accuracy": 0.4178,
+        "macro_f1": 0.4152,
+        "precision_macro": 0.4223,
+        "recall_macro": 0.4178,
+        "confusion_matrix": [
+          [
+            57,
+            35,
+            88
+          ],
+          [
+            39,
+            27,
+            147
+          ],
+          [
+            68,
+            66,
+            571
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "hist_gradient_boosting": {
+        "accuracy": 0.5738,
+        "balanced_accuracy": 0.4009,
+        "macro_f1": 0.4036,
+        "precision_macro": 0.4108,
+        "recall_macro": 0.4009,
+        "confusion_matrix": [
+          [
+            43,
+            50,
+            87
+          ],
+          [
+            38,
+            40,
+            135
+          ],
+          [
+            57,
+            101,
+            547
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    "top_features_rf": [
+      {
+        "feature": "peak_upward_vel_ratio",
+        "importance": 0.183
+      },
+      {
+        "feature": "norm_jump_height_ankles",
+        "importance": 0.1264
+      },
+      {
+        "feature": "norm_jump_height_hips",
+        "importance": 0.1218
+      },
+      {
+        "feature": "countermovement_min_knee_deg",
+        "importance": 0.0964
+      },
+      {
+        "feature": "landing_sway_ratio",
+        "importance": 0.0918
+      },
+      {
+        "feature": "horizontal_drift_ratio",
+        "importance": 0.0918
+      },
+      {
+        "feature": "both_feet_airborne_ratio",
+        "importance": 0.0887
+      },
+      {
+        "feature": "lower_body_visibility_rate",
+        "importance": 0.0826
+      },
+      {
+        "feature": "flight_time_s",
+        "importance": 0.0802
+      },
+      {
+        "feature": "takeoff_sync_diff_s",
+        "importance": 0.0374
+      }
+    ],
+    "notes": "PRE-EXPERIMENT ONLY. Pure-movement features (clip_duration_s excluded). 3-class ordinal expert labels on K-DST big jump."
+  },
+  "mmasd_verifier": {
+    "task_name": "mmasd_verifier",
+    "dataset_source": "MMASD 2D OpenPose (confirm license before commercial use)",
+    "n_samples": 431,
+    "n_unique_children": 32,
+    "n_folds": 5,
+    "n_features": 20,
+    "feature_names": [
+      "max_ankle_elevation_ratio",
+      "p90_ankle_elevation_ratio",
+      "fraction_elevated",
+      "standing_knee_angle_mean_deg",
+      "raised_knee_angle_min_deg",
+      "hip_sway_std_ratio",
+      "mean_trunk_tilt_deg",
+      "min_knee_angle_deg",
+      "knee_rom_deg",
+      "hip_drop_ratio",
+      "hip_below_knee_ratio",
+      "max_trunk_lean_deg",
+      "knee_symmetry_diff_deg",
+      "norm_jump_height_ankles",
+      "norm_jump_height_hips",
+      "peak_upward_vel_ratio",
+      "wrist_vertical_rom_ratio",
+      "wrist_horizontal_std_ratio",
+      "wrist_above_shoulder_ratio",
+      "shoulder_sway_std_ratio"
+    ],
+    "class_distribution": {
+      "Other Activity": 200,
+      "Squat": 102,
+      "Tree Pose": 129
+    },
+    "selected_model": "random_forest",
+    "selected_metrics": {
+      "accuracy": 0.8561,
+      "balanced_accuracy": 0.8397,
+      "macro_f1": 0.8469,
+      "precision_macro": 0.858,
+      "recall_macro": 0.8397,
+      "confusion_matrix": [
+        [
+          177,
+          16,
+          7
+        ],
+        [
+          29,
+          71,
+          2
+        ],
+        [
+          8,
+          0,
+          121
+        ]
+      ],
+      "labels": [
+        "other",
+        "squat_sq",
+        "tree_pose_tr"
+      ]
+    },
+    "all_models": {
+      "dummy_majority": {
+        "accuracy": 0.464,
+        "balanced_accuracy": 0.3333,
+        "macro_f1": 0.2113,
+        "precision_macro": 0.1547,
+        "recall_macro": 0.3333,
+        "confusion_matrix": [
+          [
+            200,
+            0,
+            0
+          ],
+          [
+            102,
+            0,
+            0
+          ],
+          [
+            129,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "other",
+          "squat_sq",
+          "tree_pose_tr"
+        ]
+      },
+      "logistic_regression": {
+        "accuracy": 0.8213,
+        "balanced_accuracy": 0.8234,
+        "macro_f1": 0.8172,
+        "precision_macro": 0.8136,
+        "recall_macro": 0.8234,
+        "confusion_matrix": [
+          [
+            157,
+            37,
+            6
+          ],
+          [
+            23,
+            77,
+            2
+          ],
+          [
+            7,
+            2,
+            120
+          ]
+        ],
+        "labels": [
+          "other",
+          "squat_sq",
+          "tree_pose_tr"
+        ]
+      },
+      "random_forest": {
+        "accuracy": 0.8561,
+        "balanced_accuracy": 0.8397,
+        "macro_f1": 0.8469,
+        "precision_macro": 0.858,
+        "recall_macro": 0.8397,
+        "confusion_matrix": [
+          [
+            177,
+            16,
+            7
+          ],
+          [
+            29,
+            71,
+            2
+          ],
+          [
+            8,
+            0,
+            121
+          ]
+        ],
+        "labels": [
+          "other",
+          "squat_sq",
+          "tree_pose_tr"
+        ]
+      },
+      "hist_gradient_boosting": {
+        "accuracy": 0.8538,
+        "balanced_accuracy": 0.8328,
+        "macro_f1": 0.8394,
+        "precision_macro": 0.8527,
+        "recall_macro": 0.8328,
+        "confusion_matrix": [
+          [
+            178,
+            16,
+            6
+          ],
+          [
+            32,
+            66,
+            4
+          ],
+          [
+            5,
+            0,
+            124
+          ]
+        ],
+        "labels": [
+          "other",
+          "squat_sq",
+          "tree_pose_tr"
+        ]
+      }
+    },
+    "top_features_rf": [
+      {
+        "feature": "max_ankle_elevation_ratio",
+        "importance": 0.1265
+      },
+      {
+        "feature": "hip_drop_ratio",
+        "importance": 0.1198
+      },
+      {
+        "feature": "p90_ankle_elevation_ratio",
+        "importance": 0.1171
+      },
+      {
+        "feature": "wrist_above_shoulder_ratio",
+        "importance": 0.1056
+      },
+      {
+        "feature": "knee_symmetry_diff_deg",
+        "importance": 0.0738
+      },
+      {
+        "feature": "peak_upward_vel_ratio",
+        "importance": 0.0654
+      },
+      {
+        "feature": "norm_jump_height_hips",
+        "importance": 0.057
+      },
+      {
+        "feature": "standing_knee_angle_mean_deg",
+        "importance": 0.056
+      },
+      {
+        "feature": "fraction_elevated",
+        "importance": 0.0488
+      },
+      {
+        "feature": "min_knee_angle_deg",
+        "importance": 0.04
+      }
+    ],
+    "notes": "Gate 1 ACTIVITY VERIFICATION ONLY (not correctness). Already excludes clip_duration_s. 95-99% multi-person frames tracked heuristically."
+  },
+  "ablations": {
+    "kdst_stance_binary": {
+      "task_name": "kdst_stance_binary",
+      "removed_feature": "clip_duration_s",
+      "clip_duration_rf_importance_with": 0.0975,
+      "with_clip_duration": {
+        "n_features": 13,
+        "selected_model": "random_forest",
+        "macro_f1": 0.6897,
+        "balanced_accuracy": 0.685,
+        "accuracy": 0.8448,
+        "roc_auc": 0.842,
+        "top_features_rf": [
+          {
+            "feature": "hold_duration_s",
+            "importance": 0.2298
+          },
+          {
+            "feature": "mean_ankle_elevation_ratio",
+            "importance": 0.1316
+          },
+          {
+            "feature": "clip_duration_s",
+            "importance": 0.0975
+          },
+          {
+            "feature": "p90_ankle_elevation_ratio",
+            "importance": 0.0854
+          },
+          {
+            "feature": "fraction_elevated",
+            "importance": 0.0773
+          }
+        ]
+      },
+      "without_clip_duration": {
+        "n_features": 12,
+        "selected_model": "random_forest",
+        "macro_f1": 0.6991,
+        "balanced_accuracy": 0.6991,
+        "accuracy": 0.8456,
+        "roc_auc": 0.8219,
+        "top_features_rf": [
+          {
+            "feature": "hold_duration_s",
+            "importance": 0.2511
+          },
+          {
+            "feature": "mean_ankle_elevation_ratio",
+            "importance": 0.1385
+          },
+          {
+            "feature": "p90_ankle_elevation_ratio",
+            "importance": 0.0946
+          },
+          {
+            "feature": "fraction_elevated",
+            "importance": 0.0806
+          },
+          {
+            "feature": "hip_sway_std_ratio",
+            "importance": 0.0785
+          }
+        ]
+      },
+      "delta_macro_f1": 0.0094,
+      "delta_balanced_accuracy": 0.0141,
+      "delta_accuracy": 0.0008,
+      "delta_roc_auc": -0.0201
+    },
+    "kdst_stance_3class": {
+      "task_name": "kdst_stance_3class",
+      "removed_feature": "clip_duration_s",
+      "clip_duration_rf_importance_with": 0.084,
+      "with_clip_duration": {
+        "n_features": 13,
+        "selected_model": "random_forest",
+        "macro_f1": 0.6128,
+        "balanced_accuracy": 0.6163,
+        "accuracy": 0.6349,
+        "roc_auc": null,
+        "top_features_rf": [
+          {
+            "feature": "hold_duration_s",
+            "importance": 0.1935
+          },
+          {
+            "feature": "mean_ankle_elevation_ratio",
+            "importance": 0.1147
+          },
+          {
+            "feature": "fraction_elevated",
+            "importance": 0.0854
+          },
+          {
+            "feature": "clip_duration_s",
+            "importance": 0.084
+          },
+          {
+            "feature": "hip_sway_std_ratio",
+            "importance": 0.082
+          }
+        ]
+      },
+      "without_clip_duration": {
+        "n_features": 12,
+        "selected_model": "random_forest",
+        "macro_f1": 0.6103,
+        "balanced_accuracy": 0.6108,
+        "accuracy": 0.6398,
+        "roc_auc": null,
+        "top_features_rf": [
+          {
+            "feature": "hold_duration_s",
+            "importance": 0.2143
+          },
+          {
+            "feature": "mean_ankle_elevation_ratio",
+            "importance": 0.1199
+          },
+          {
+            "feature": "p90_ankle_elevation_ratio",
+            "importance": 0.0925
+          },
+          {
+            "feature": "hip_sway_std_ratio",
+            "importance": 0.0902
+          },
+          {
+            "feature": "fraction_elevated",
+            "importance": 0.0898
+          }
+        ]
+      },
+      "delta_macro_f1": -0.0025,
+      "delta_balanced_accuracy": -0.0055,
+      "delta_accuracy": 0.0049,
+      "delta_roc_auc": null
+    },
+    "kdst_jump_binary": {
+      "task_name": "kdst_jump_binary",
+      "removed_feature": "clip_duration_s",
+      "clip_duration_rf_importance_with": 0.1706,
+      "with_clip_duration": {
+        "n_features": 11,
+        "selected_model": "hist_gradient_boosting",
+        "macro_f1": 0.6414,
+        "balanced_accuracy": 0.6286,
+        "accuracy": 0.8233,
+        "roc_auc": 0.6919,
+        "top_features_rf": [
+          {
+            "feature": "peak_upward_vel_ratio",
+            "importance": 0.1849
+          },
+          {
+            "feature": "clip_duration_s",
+            "importance": 0.1706
+          },
+          {
+            "feature": "norm_jump_height_ankles",
+            "importance": 0.1116
+          },
+          {
+            "feature": "horizontal_drift_ratio",
+            "importance": 0.0809
+          },
+          {
+            "feature": "both_feet_airborne_ratio",
+            "importance": 0.0775
+          }
+        ]
+      },
+      "without_clip_duration": {
+        "n_features": 10,
+        "selected_model": "random_forest",
+        "macro_f1": 0.5784,
+        "balanced_accuracy": 0.5685,
+        "accuracy": 0.8124,
+        "roc_auc": 0.6687,
+        "top_features_rf": [
+          {
+            "feature": "peak_upward_vel_ratio",
+            "importance": 0.1942
+          },
+          {
+            "feature": "norm_jump_height_ankles",
+            "importance": 0.1303
+          },
+          {
+            "feature": "horizontal_drift_ratio",
+            "importance": 0.1053
+          },
+          {
+            "feature": "both_feet_airborne_ratio",
+            "importance": 0.0974
+          },
+          {
+            "feature": "norm_jump_height_hips",
+            "importance": 0.093
+          }
+        ]
+      },
+      "delta_macro_f1": -0.063,
+      "delta_balanced_accuracy": -0.0601,
+      "delta_accuracy": -0.0109,
+      "delta_roc_auc": -0.0232
+    },
+    "kdst_jump_3class": {
+      "task_name": "kdst_jump_3class",
+      "removed_feature": "clip_duration_s",
+      "clip_duration_rf_importance_with": 0.1693,
+      "with_clip_duration": {
+        "n_features": 11,
+        "selected_model": "hist_gradient_boosting",
+        "macro_f1": 0.4498,
+        "balanced_accuracy": 0.4399,
+        "accuracy": 0.6038,
+        "roc_auc": null,
+        "top_features_rf": [
+          {
+            "feature": "clip_duration_s",
+            "importance": 0.1693
+          },
+          {
+            "feature": "peak_upward_vel_ratio",
+            "importance": 0.163
+          },
+          {
+            "feature": "norm_jump_height_ankles",
+            "importance": 0.1048
+          },
+          {
+            "feature": "norm_jump_height_hips",
+            "importance": 0.098
+          },
+          {
+            "feature": "landing_sway_ratio",
+            "importance": 0.0785
+          }
+        ]
+      },
+      "without_clip_duration": {
+        "n_features": 10,
+        "selected_model": "random_forest",
+        "macro_f1": 0.4152,
+        "balanced_accuracy": 0.4178,
+        "accuracy": 0.5965,
+        "roc_auc": null,
+        "top_features_rf": [
+          {
+            "feature": "peak_upward_vel_ratio",
+            "importance": 0.183
+          },
+          {
+            "feature": "norm_jump_height_ankles",
+            "importance": 0.1264
+          },
+          {
+            "feature": "norm_jump_height_hips",
+            "importance": 0.1218
+          },
+          {
+            "feature": "countermovement_min_knee_deg",
+            "importance": 0.0964
+          },
+          {
+            "feature": "landing_sway_ratio",
+            "importance": 0.0918
+          }
+        ]
+      },
+      "delta_macro_f1": -0.0346,
+      "delta_balanced_accuracy": -0.0221,
+      "delta_accuracy": -0.0073,
+      "delta_roc_auc": null
+    }
+  },
+  "kdst_jump_mstcn_bigru": {
+    "task_name": "kdst_jump_mstcn_bigru",
+    "dataset_source": "K-DST Group B Task 3 (CC0 1.0)",
+    "architecture": "MS-TCN-BiGRU + Temporal Attention (2-seed ensemble, Mirror TTA)",
+    "n_samples": 1098,
+    "n_unique_children": 103,
+    "n_folds": 5,
+    "seq_len": 64,
+    "in_channels": 71,
+    "seeds": [
+      100,
+      200
+    ],
+    "epochs": 30,
+    "duration_invariant": true,
+    "corr_with_clip_duration": -0.1684,
+    "decision_threshold": 0.74,
+    "fold_thresholds": [
+      0.74,
+      0.74,
+      0.8,
+      0.26,
+      0.74
+    ],
+    "class_distribution": {
+      "Bad": 180,
+      "Good/Perfect": 918
+    },
+    "selected_model": "mstcn_bigru_ensemble",
+    "selected_metrics": {
+      "accuracy": 0.8434,
+      "balanced_accuracy": 0.75,
+      "macro_f1": 0.7329,
+      "precision_macro": 0.7199,
+      "recall_macro": 0.75,
+      "bad_recall": 0.6111,
+      "bad_caught": 110,
+      "bad_total": 180,
+      "roc_auc": 0.8578,
+      "trial_3cam_fusion_auc": 0.8678,
+      "per_camera_auc": {
+        "cam_1": 0.8764,
+        "cam_2": 0.8505,
+        "cam_3": 0.846
+      },
+      "confusion_matrix": [
+        [
+          110,
+          70
+        ],
+        [
+          102,
+          816
+        ]
+      ],
+      "labels": [
+        "0",
+        "1"
+      ]
+    },
+    "notes": "100% phase_only resampling (invariant to clip_duration_s). Leak-free nested threshold tuning across 5 child-wise folds. Trained on K-DST forward big jump \u2014 validate on own repeated Jump-in-Place videos."
+  }
+}

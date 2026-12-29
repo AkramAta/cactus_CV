@@ -1,0 +1,45 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Large datasets & raw child videos (NEVER commit raw child data!)
+data/raw/
+data/processed/
+data/progress/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.zip
+
+# Downloaded model binaries
+models/*.task
+models/trained/*.joblib
+models/trained/*.pt
+
+# Exclude all PDFs EXCEPT our generated V1.0 Technical Report
+*.pdf
+!reports/Cactus_CV_Technical_Report.pdf
+
+# Exclude markdown reports/notes and report-generation helper scripts
+docs/
+scripts/build_technical_pdf.py
+scripts/generate_workflow_diagram.py
+scripts/generate_report_figures.py
+scripts/generate_model_architectures.py
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

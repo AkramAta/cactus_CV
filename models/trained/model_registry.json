@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "project_version": "1.0.0",
+  "models": {
+    "kdst_stance_binary.joblib": {
+      "exercise": "single_leg_stance",
+      "role": "gate2_correctness_similarity",
+      "status": "active",
+      "default_enabled": true,
+      "dataset": "K-DST Group B Task 1 (GigaDB DOI 10.5524/102382, CC0 1.0)",
+      "validation_level": "child_wise_5fold_cv_only",
+      "verified_metrics": {
+        "n_clips": 1205,
+        "n_children": 98,
+        "macro_f1": 0.6991,
+        "roc_auc": 0.8219,
+        "pr_auc_bad": 0.4394,
+        "brier": 0.1118,
+        "ece_10bin": 0.0655
+      },
+      "notes": "Gated by mandatory hard hold constraint; ML cannot override failed completion criteria."
+    },
+    "mmasd_verifier.joblib": {
+      "exercise": "single_leg_stance|squat",
+      "role": "gate1_activity_verifier_only",
+      "status": "active_gate1_only",
+      "default_enabled": true,
+      "dataset": "MMASD 2D OpenPose (Drive dataset commercial license UNSTATED)",
+      "validation_level": "child_wise_5fold_cv_only",
+      "verified_metrics": {
+        "n_clips": 431,
+        "n_children": 32,
+        "macro_f1": 0.8469
+      },
+      "notes": "Activity labels only — NEVER used as correctness labels. Confirm dataset license before commercial deployment."
+    },
+    "kdst_jump_mstcn_bigru.pt": {
+      "exercise": "jump_in_place",
+      "role": "experimental_forward_jump_sequence_benchmark",
+      "status": "experimental_opt_in",
+      "default_enabled": false,
+      "dataset": "K-DST Group B Task 3 (Forward Big Jump w/ feet together, CC0 1.0)",
+      "validation_level": "child_wise_5fold_cv_only",
+      "verified_metrics": {
+        "n_clips": 1098,
+        "n_children": 103,
+        "roc_auc": 0.8578,
+        "cam1_front_roc_auc": 0.8764,
+        "nested_macro_f1": 0.7329,
+        "bad_recall": 0.6111
+      },
+      "notes": "Disabled by default in V1.0 due to task mismatch (K-DST forward jump != repeated Jump in Place). Live Jump uses transparent rules."
+    },
+    "own_squat_binary.joblib": {
+      "exercise": "squat",
+      "role": "gate2_correctness_classifier",
+      "status": "awaiting_data",
+      "default_enabled": true,
+      "dataset": "Own specialist-labeled Squat recordings (not yet collected)",
+      "validation_level": "none",
+      "verified_metrics": null,
+      "notes": "Auto-loaded by HybridAssessor once trained via scripts/train_own_squat.py."
+    },
+    "kdst_stance_3class.joblib": {
+      "exercise": "single_leg_stance",
+      "role": "archived_ordinal_analysis",
+      "status": "archived",
+      "default_enabled": false,
+      "dataset": "K-DST Group B Task 1 (CC0 1.0)",
+      "validation_level": "child_wise_5fold_cv_only",
+      "verified_metrics": {
+        "macro_f1": 0.6103
+      }
+    },
+    "kdst_jump_binary.joblib": {
+      "exercise": "jump_in_place",
+      "role": "archived_tabular_baseline",
+      "status": "archived",
+      "default_enabled": false,
+      "dataset": "K-DST Group B Task 3 (CC0 1.0)",
+      "validation_level": "child_wise_5fold_cv_only",
+      "verified_metrics": {
+        "macro_f1": 0.5784,
+        "roc_auc": 0.6687
+      },
+      "notes": "Superseded by MS-TCN-BiGRU; disabled by default."
+    },
+    "kdst_jump_3class.joblib": {
+      "exercise": "jump_in_place",
+      "role": "archived_tabular_baseline",
+      "status": "archived",
+      "default_enabled": false,
+      "dataset": "K-DST Group B Task 3 (CC0 1.0)",
+      "validation_level": "child_wise_5fold_cv_only",
+      "verified_metrics": {
+        "macro_f1": 0.4152
+      }
+    }
+  }
+}

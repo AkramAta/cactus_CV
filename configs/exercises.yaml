@@ -1,0 +1,92 @@
+# Cactus CV — Exercise Definitions, Rubric Thresholds & Pipeline Configuration
+# Note: Numeric thresholds below are INITIAL engineering starting points marked
+# [ASSUMPTION / TO CONFIRM] in docs/phase1_problem_spec.md. Validate final
+# age-stratified thresholds with a pediatric PT / ASD specialist.
+
+project:
+  name: "cactus_cv"
+  version: "1.0.0"
+  disclaimer: >-
+    This output summarizes measurable body-movement features for educational
+    and screening support only. It is NOT a medical diagnosis.
+
+pose:
+  # Prefer Full model (~9.4 MB) for noticeably steadier landmarks; falls back to Lite if missing.
+  model_path: "models/pose_landmarker_full.task"
+  fallback_model_path: "models/pose_landmarker_lite.task"
+  num_poses: 3
+  min_detection_confidence: 0.55
+  min_presence_confidence: 0.55
+  min_tracking_confidence: 0.60
+  min_visibility: 0.35
+
+filters:
+  one_euro:
+    min_cutoff: 0.80
+    beta: 0.015
+    d_cutoff: 1.0
+    deadband_px: 1.5
+    max_jump_torso_ratio: 0.55
+    dropout_hold_frames: 3
+
+session:
+  ready_hold_s: 1.5
+  countdown_s: 3
+
+# V1.0 engineering defaults pending pediatric PT sign-off.
+# When enabled, ML similarity probabilities CANNOT override a failed hard constraint.
+assessment:
+  scoring_basis: "engineering_thresholds_unvalidated"
+  hard_constraints:
+    enforce_stance_hold: true
+    enforce_squat_cycle: true
+    enforce_jump_flight: true
+
+exercises:
+  single_leg_stance:
+    display_name: "Single Leg Stance (Tree Pose)"
+    camera_angle: "front"
+    min_duration_s: 2.0
+    timed_window_s: 6.0
+    thresholds:
+      ankle_elevation_ratio_min: 0.12
+      target_hold_duration_s: 3.0
+      max_hip_sway_ratio: 0.18
+      max_trunk_tilt_deg: 20.0
+      min_standing_knee_angle_deg: 145.0
+    verification:
+      min_ankle_elevation_ratio: 0.08
+      min_fraction_elevated: 0.20
+
+  squat:
+    display_name: "Squat"
+    camera_angle: "oblique_45"
+    min_duration_s: 1.0
+    timed_window_s: 6.0
+    thresholds:
+      target_min_knee_angle_deg: 110.0
+      shallow_knee_angle_deg: 130.0
+      min_knee_rom_deg: 35.0
+      max_trunk_lean_deg: 45.0
+      max_knee_symmetry_diff_deg: 20.0
+      min_hip_drop_ratio: 0.20
+      min_return_knee_angle_deg: 145.0
+    verification:
+      min_knee_rom_deg: 20.0
+      max_min_knee_angle_deg: 150.0
+
+  jump_in_place:
+    display_name: "Jump in Place"
+    camera_angle: "front"
+    min_duration_s: 0.8
+    timed_window_s: 5.0
+    thresholds:
+      min_flight_time_s: 0.15
+      min_norm_ankle_height: 0.12
+      min_norm_hip_height: 0.08
+      max_takeoff_sync_diff_s: 0.12
+      max_horizontal_drift_ratio: 0.45
+      max_landing_sway_ratio: 0.25
+    verification:
+      min_norm_ankle_height: 0.06
+      min_peak_upward_vel_ratio: 0.40

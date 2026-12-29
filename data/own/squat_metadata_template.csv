@@ -1,0 +1,3 @@
+clip_id,child_id,age_months,exercise_type,video_path,camera_angle,fps,resolution,other_person_present,lighting_background,specialist_label,failure_reason_tags,specialist_notes,annotator_id
+SQ_EXAMPLE_001,C001,72,squat,data/own/videos/sq_c001_001.mp4,front_45deg,30,1280x720,false,bright_indoor,correct,,Full depth and balanced knees (EXAMPLE ROW - replace before training),SP01
+SQ_EXAMPLE_002,C002,68,squat,data/own/videos/sq_c002_001.mp4,side_90deg,30,1280x720,false,bright_indoor,incorrect,shallow_depth;forward_lean,Stopped above parallel with forward lean (EXAMPLE ROW - replace before training),SP01
